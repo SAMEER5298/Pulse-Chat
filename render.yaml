@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: chat-app
+    runtime: node
+    plan: starter
+    autoDeployTrigger: commit
+    buildCommand: cd server && npm ci && cd ../client && npm ci && npm run build
+    startCommand: cd server && npm start
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 15
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: chat-data
+      mountPath: /var/data
+      sizeGB: 1
