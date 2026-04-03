@@ -7,7 +7,7 @@ services:
     buildCommand: cd server && npm ci && cd ../client && npm ci && npm run build
     startCommand: cd server && npm start
     healthCheckPath: /health
-    maxShutdownDelaySeconds: 15
+
     envVars:
       - key: NODE_VERSION
         value: 22.22.0
